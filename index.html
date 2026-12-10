@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaleTailor — Every night, your child is the hero of the story</title>
+<meta name="description" content="TaleTailor writes a brand-new bedtime story every evening starring your child, their favorite animal, and the world they love. In English and Arabic. Read together, or press play and listen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#232946; --night-soft:#2e3a5c; --ink:#2b2b3a; --muted:#5d5a6e;
+    --cream:#fff9ec; --paper:#fffdf6; --line:#f0e3c8;
+    --gold:#e8a33d; --gold-dark:#c9831f; --plum:#7c5cbf; --sage:#5f8d6b; --blush:#f3d9d7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--cream); line-height:1.65;}
+  h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 24px;}
+  a{color:var(--plum);}
+
+  /* ---------- header ---------- */
+  header{background:var(--night); color:#fff;}
+  .nav{display:flex; justify-content:space-between; align-items:center; padding:18px 0;}
+  .logo{font-family:"Fraunces",Georgia,serif; font-size:26px; font-weight:700; letter-spacing:-.3px; color:#fff; text-decoration:none;}
+  .logo span{color:var(--gold);}
+  .nav-links a{color:#cfd2e6; text-decoration:none; font-size:15px; font-weight:600; margin-left:26px;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{background:var(--gold); color:#232946 !important; padding:9px 18px; border-radius:999px; font-weight:800;}
+  .nav-cta:hover{background:#f2b45c;}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--night); color:#fff; padding:76px 0 90px; position:relative; overflow:hidden;}
+  .hero::after{content:""; position:absolute; right:-140px; top:-140px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(232,163,61,.22), rgba(232,163,61,0) 65%);}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; position:relative; z-index:1;}
+  .badge{display:inline-block; background:rgba(232,163,61,.16); border:1px solid rgba(232,163,61,.5); color:#f6c453; font-size:13px; font-weight:800; letter-spacing:.4px; padding:7px 15px; border-radius:999px; margin-bottom:22px;}
+  h1{font-size:54px; line-height:1.12; letter-spacing:-.5px; font-weight:700; margin-bottom:20px;}
+  h1 em{font-style:italic; color:var(--gold);}
+  .sub{font-size:19px; color:#d6d8e8; max-width:560px; margin-bottom:14px;}
+  .arabic{font-size:18px; color:#f6c453; margin-bottom:30px; font-weight:700;}
+  .cta-form{display:flex; gap:10px; flex-wrap:wrap; max-width:560px;}
+  .cta-form input[type=email]{flex:1; min-width:240px; padding:15px 18px; font-size:16px; border:1.5px solid #4a5478; border-radius:14px; outline:none; background:#fff; color:var(--ink);}
+  .cta-form input[type=email]:focus{border-color:var(--gold);}
+  .cta-form button{background:var(--gold); color:#232946; border:none; padding:15px 28px; font-size:16px; font-weight:800; border-radius:14px; cursor:pointer;}
+  .cta-form button:hover{background:#f2b45c;}
+  .form-extra{display:flex; gap:10px; flex-wrap:wrap; max-width:560px; margin-top:10px;}
+  .form-extra input[type=text], .form-extra select{padding:12px 15px; font-size:15px; font-family:inherit; border:1.5px solid #4a5478; border-radius:12px; outline:none; background:#fff; color:var(--ink);}
+  .form-extra input[type=text]{flex:1; min-width:180px;}
+  .micro{margin-top:16px; font-size:14px; color:#a9adc6;}
+  .hero-art{text-align:center;}
+  .hero-art svg{max-width:340px; width:100%; height:auto;}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0;}
+  h2{font-size:36px; letter-spacing:-.5px; text-align:center; margin-bottom:14px; color:var(--night);}
+  .lead{text-align:center; color:var(--muted); font-size:18px; max-width:640px; margin:0 auto 46px;}
+
+  /* sample story */
+  .story-card{background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:40px 44px; max-width:780px; margin:0 auto; box-shadow:0 12px 40px rgba(35,41,70,.07);}
+  .story-chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;}
+  .chip{background:#f6ecd4; color:#7a5a17; font-size:13.5px; font-weight:700; padding:6px 13px; border-radius:999px;}
+  .chip b{color:#4c3a0d;}
+  .story-card h3{font-size:28px; color:var(--night); margin-bottom:6px;}
+  .story-meta{font-size:14px; color:var(--muted); margin-bottom:20px; font-style:italic;}
+  .story-card p{font-size:17px; line-height:1.8; margin-bottom:16px; color:#3a3a48;}
+  .story-card p:last-child{margin-bottom:0;}
+  .story-note{max-width:780px; margin:18px auto 0; text-align:center; color:var(--muted); font-size:14.5px;}
+
+  /* how it works */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .step{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:30px 28px;}
+  .step .n{width:44px; height:44px; border-radius:50%; background:var(--night); color:var(--gold); font-family:"Fraunces",serif; font-size:22px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .step h3{font-size:21px; margin-bottom:8px; color:var(--night);}
+  .step p{color:var(--muted); font-size:15.5px;}
+
+  /* why */
+  .why{background:var(--night); color:#fff;}
+  .why h2{color:#fff;}
+  .why .lead{color:#c6c9de;}
+  .feats{display:grid; grid-template-columns:1fr 1fr; gap:16px 36px; max-width:860px; margin:0 auto;}
+  .feat{display:flex; gap:14px; align-items:flex-start; font-size:16.5px; color:#e8e9f2;}
+  .feat .ic{flex:none; width:34px; height:34px; border-radius:10px; background:rgba(232,163,61,.18); display:flex; align-items:center; justify-content:center; font-size:18px;}
+  .feat strong{color:#fff;}
+
+  /* pricing */
+  .price{background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:46px 40px; text-align:center; max-width:620px; margin:0 auto; box-shadow:0 12px 40px rgba(35,41,70,.07);}
+  .price .amount{font-family:"Fraunces",Georgia,serif; font-size:58px; font-weight:700; letter-spacing:-1px; color:var(--night);}
+  .price .amount small{font-size:20px; color:var(--muted); font-family:"Nunito",sans-serif; font-weight:600; letter-spacing:0;}
+  .price .founding{display:inline-block; background:#f6ecd4; color:#7a5a17; font-weight:800; font-size:14px; padding:6px 14px; border-radius:999px; margin:10px 0 16px;}
+  .price p{color:var(--muted); margin-bottom:26px;}
+
+  /* safety */
+  .safety{background:#f3efe4; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .safety-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:900px; margin:0 auto;}
+  .safety-item{text-align:center; padding:0 10px;}
+  .safety-item .ic{font-size:30px; margin-bottom:10px;}
+  .safety-item h3{font-size:18px; margin-bottom:6px; color:var(--night);}
+  .safety-item p{color:var(--muted); font-size:15px;}
+
+  /* faq */
+  .faq{max-width:740px; margin:0 auto;}
+  .faq div{border-bottom:1px solid var(--line); padding:22px 0;}
+  .faq h3{font-size:18px; margin-bottom:6px; color:var(--night);}
+  .faq p{color:var(--muted); font-size:15.5px;}
+
+  footer{background:var(--night); color:#a9adc6; padding:34px 0; text-align:center; font-size:14px;}
+  footer .logo{font-size:20px;}
+
+  @media (max-width:820px){
+    h1{font-size:38px;}
+    .hero-grid{grid-template-columns:1fr; gap:36px;}
+    .hero-art{order:-1;}
+    .hero-art svg{max-width:230px;}
+    .steps,.feats,.safety-grid{grid-template-columns:1fr;}
+    .story-card{padding:30px 24px;}
+    section{padding:56px 0;}
+    .nav-links a:not(.nav-cta){display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Tale<span>Tailor</span></a>
+    <div class="nav-links">
+      <a href="#story">Sample story</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#join">Join the waitlist</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge">Now taking founding families</div>
+      <h1>Every night, your child is the <em>hero</em> of the story.</h1>
+      <p class="sub">TaleTailor writes a brand-new bedtime story each evening — starring your child, their favorite animal, and the world they love. Read it together, or press play and listen.</p>
+      <p class="arabic" dir="rtl">قصص قبل النوم بالعربية والإنجليزية — كل ليلة قصة جديدة، بطلها طفلك.</p>
+      <form id="join" class="cta-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
+        <input type="hidden" name="subject" value="New TaleTailor waitlist signup">
+        <input type="hidden" name="from_name" value="TaleTailor Waitlist">
+        <input type="hidden" name="redirect" value="https://kareemabdelaziz92.github.io/taletailor/thanks.html">
+        <input type="checkbox" name="botcheck" style="display:none">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <div class="form-extra">
+        <input type="text" name="child_name" form="join" placeholder="Your child's first name (optional)" maxlength="30">
+        <select name="language" form="join" aria-label="Preferred language">
+          <option value="Both English &amp; Arabic" selected>English &amp; Arabic</option>
+          <option value="English">English</option>
+          <option value="Arabic">العربية</option>
+        </select>
+      </div>
+      <p class="micro">Starting at $5/month · Founding members lock $5 for life · No ads, ever</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="150" r="118" fill="#2e3a5c"/>
+        <circle cx="160" cy="150" r="118" stroke="#e8a33d" stroke-opacity=".35" stroke-width="1.5"/>
+        <path d="M196 78a62 62 0 1 0 30 116 50 50 0 1 1-30-116z" fill="#f6c453"/>
+        <g fill="#fff">
+          <path d="M92 96l2.2 6.4 6.4 2.2-6.4 2.2L92 113l-2.2-6.2-6.4-2.2 6.4-2.2z"/>
+          <path d="M238 128l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z"/>
+          <path d="M118 62l1.6 4.6 4.6 1.6-4.6 1.6-1.6 4.6-1.6-4.6-4.6-1.6 4.6-1.6z"/>
+          <path d="M252 76l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4z"/>
+          <circle cx="82" cy="150" r="2.4"/><circle cx="246" cy="196" r="2.4"/><circle cx="140" cy="216" r="2"/>
+        </g>
+        <g stroke="#f6c453" stroke-width="2" stroke-linecap="round">
+          <path d="M88 236h144"/>
+          <path d="M104 236c0-10 8-14 16-10s10 14 20 12 14-10 22-6 10 12 20 10"/>
+        </g>
+        <g>
+          <path d="M112 236v-38c10-8 22-8 32-2s20 2 28-4v44z" fill="#fff9ec"/>
+          <path d="M112 236v-38c10-8 22-8 32-2v40z" fill="#f3d9d7"/>
+          <path d="M160 196v40" stroke="#d9c9a8" stroke-width="1.5"/>
+          <path d="M120 210h28M120 220h28M168 210h28M168 220h28" stroke="#b9a887" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+        <g>
+          <ellipse cx="232" cy="252" rx="26" ry="10" fill="#e8a33d" opacity=".25"/>
+          <path d="M214 250c4-12 12-18 18-14s8 12 6 18-8 8-14 6-12-4-10-10z" fill="#c9831f"/>
+          <path d="M228 238l4-8 3 9z" fill="#c9831f"/>
+          <path d="M218 240l-3-7 7 4z" fill="#c9831f"/>
+          <circle cx="230" cy="246" r="1.6" fill="#232946"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="story">
+  <div class="wrap">
+    <h2>One story. Your child, inside it.</h2>
+    <p class="lead">This is a real sample — the kind of story TaleTailor writes every night. The hero, the animal friend, and the setting all come from your child's profile.</p>
+    <div class="story-card">
+      <div class="story-chips">
+        <span class="chip">Hero: <b>Layla</b></span>
+        <span class="chip">Age: <b>5</b></span>
+        <span class="chip">Loves: <b>foxes</b></span>
+        <span class="chip">Tonight's setting: <b>the moonlit garden</b></span>
+      </div>
+      <h3>Layla and the Fox of the Moonlit Garden</h3>
+      <p class="story-meta">A TaleTailor sample story · about 3 minutes to read aloud</p>
+      <p>One evening, just as the sky turned the color of warm honey, Layla tiptoed into the garden behind her house. The moon was already awake — round, silver, and smiling — and the flowers were folding their petals for the night.</p>
+      <p>Then Layla heard a small sneeze. <em>“Achoo!”</em></p>
+      <p>Behind the rosemary bush sat a little red fox with one floppy ear and a very worried face. “Hello,” said Layla softly, because brave explorers always speak softly to new friends. “I'm Layla. Are you lost?”</p>
+      <p>“I'm Milo,” said the fox, “and I've lost the moon's silver key. Without it, the stars can't come out to play, and the night will stay dark and boring.” Layla thought for a moment. She was five years old, which is exactly the right age for finding lost things.</p>
+      <p>Together they searched the garden — under the lemon tree, behind the watering can, inside the sleepy sunflower. At last, under a stone shaped like a heart, something twinkled. The silver key! Milo jumped so high with joy that his floppy ear flopped twice.</p>
+      <p>Layla turned the key in the moon's tiny lock, and one by one, the stars popped out like fireflies — hundreds of them, twinkling just for her. “You did it,” whispered Milo. “You saved bedtime.”</p>
+      <p>Back inside, tucked under her blanket, Layla yawned a great big yawn. Outside her window, the moon winked, and somewhere in the garden, a little red fox curled up under the rosemary bush and dreamed of tomorrow's adventure. Goodnight, brave Layla. Goodnight, Milo. Goodnight, moon.</p>
+    </div>
+    <p class="story-note">Tomorrow night, Layla's story would be completely different — a new adventure, a new friend, a new ending. That's the point: never the same story twice.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0;">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Three minutes to set up. Then a new story arrives every evening.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Tell us about your child</h3>
+        <p>Name, age, favorite animal, favorite place, and language. That's all we need — it takes about three minutes, once.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>We write tonight's story</h3>
+        <p>Every evening, a brand-new story is written with your child as the hero — age-appropriate, gentle, and never repeated.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Read together — or listen</h3>
+        <p>Read it aloud together at bedtime, or press play and listen to a calm narration while your child drifts off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Why parents love it</h2>
+    <p class="lead">Bedtime is the best part of the day. It should never feel like a repeat.</p>
+    <div class="feats">
+      <div class="feat"><span class="ic">🌙</span><div><strong>A new story every night.</strong> Your child never hears the same adventure twice — and neither do you.</div></div>
+      <div class="feat"><span class="ic">🧒</span><div><strong>Made for their age.</strong> Stories grow with your child — gentle for little ones, braver adventures as they get older.</div></div>
+      <div class="feat"><span class="ic">🌍</span><div><strong>English and Arabic.</strong> One subscription, two languages — perfect for bilingual families, wherever you live.</div></div>
+      <div class="feat"><span class="ic">🔒</span><div><strong>Safe by design.</strong> No ads, no scary content, no data sold or shared. Ever.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Simple pricing</h2>
+    <p class="lead">One plan. Every story, every language, every night.</p>
+    <div class="price">
+      <div class="amount">$5<small> /month</small></div>
+      <div class="founding">Founding members lock $5/month for life</div>
+      <p>Regular price after launch: $9/month. Cancel anytime with one click — no questions, no dark patterns. Join the waitlist and we'll email you the moment early access opens.</p>
+      <form class="cta-form" action="https://api.web3forms.com/submit" method="POST" style="margin:0 auto;">
+        <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
+        <input type="hidden" name="subject" value="New TaleTailor waitlist signup">
+        <input type="hidden" name="from_name" value="TaleTailor Waitlist">
+        <input type="hidden" name="redirect" value="https://kareemabdelaziz92.github.io/taletailor/thanks.html">
+        <input type="checkbox" name="botcheck" style="display:none">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit">Join the waitlist</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="safety">
+  <div class="wrap">
+    <h2>Safety &amp; privacy</h2>
+    <p class="lead">Your child's stories are personal. We treat them that way.</p>
+    <div class="safety-grid">
+      <div class="safety-item">
+        <div class="ic">📖</div>
+        <h3>Age-appropriate, always</h3>
+        <p>Every story is written for your child's age — gentle, kind, and free of anything scary or unsuitable.</p>
+      </div>
+      <div class="safety-item">
+        <div class="ic">🚫</div>
+        <h3>No ads, no tracking</h3>
+        <p>No advertising, no third-party trackers, no data sold or shared with anyone. Your child's details are used only to write their stories.</p>
+      </div>
+      <div class="safety-item">
+        <div class="ic">🗑️</div>
+        <h3>You can delete everything</h3>
+        <p>Download or delete your child's profile and stories at any time. When you leave, everything goes with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:72px;">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div>
+        <h3>What ages is TaleTailor for?</h3>
+        <p>Children aged 3 to 8. Stories are written for your child's exact age — simpler and gentler for little ones, with bigger adventures as they grow.</p>
+      </div>
+      <div>
+        <h3>Which languages are the stories in?</h3>
+        <p>English and Arabic from day one. You can choose one language, or both — many families read the English story one night and the Arabic one the next.</p>
+      </div>
+      <div>
+        <h3>Can I read a sample before subscribing?</h3>
+        <p>Yes — the story on this page is a real sample. Waitlist members also get one free personalized story when early access opens, before paying anything.</p>
+      </div>
+      <div>
+        <h3>Is the content safe for my child?</h3>
+        <p>Yes. Every story is age-appropriate and checked before it reaches you. There are no ads, no scary content, and no links or chats inside the stories.</p>
+      </div>
+      <div>
+        <h3>How do I cancel?</h3>
+        <p>One click, from your account page, at any time. No emails to send, no phone calls, no questions. Founding members keep their $5 price as long as they stay subscribed.</p>
+      </div>
+      <div>
+        <h3>When does it launch?</h3>
+        <p>The private beta opens to the waitlist first, in order. Join now to lock founding-member pricing and get a free personalized story at launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Tale<span>Tailor</span></div>
+    <p style="margin-top:10px;">Every night, your child is the hero of the story.<br>قصص قبل النوم بالعربية والإنجليزية.</p>
+  </div>
+</footer>
+
+</body>
+</html>
