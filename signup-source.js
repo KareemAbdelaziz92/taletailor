@@ -1,5 +1,5 @@
 (() => {
-  const allowed = new Set(['instagram', 'threads', 'pinterest']);
+  const allowed = new Set(['instagram', 'threads', 'pinterest', 'google-ads']);
   const values = new URLSearchParams(location.search).getAll('from');
   if (values.length !== 1 || !allowed.has(values[0])) return;
   const tag = values[0];
