@@ -56,8 +56,18 @@
   .why-art{max-width:860px; margin:0 auto 40px;}
   .why-art img{width:100%; border-radius:18px; display:block; box-shadow:0 12px 40px rgba(0,0,0,.3);}
   .cta-form{display:flex; gap:10px; flex-wrap:wrap; max-width:560px;}
-  .cta-form input[type=email]{flex:1; min-width:240px; padding:15px 18px; font-size:16px; border:1.5px solid #4a5478; border-radius:14px; outline:none; background:#fff; color:var(--ink);}
-  .cta-form input[type=email]:focus{border-color:var(--gold);}
+  .cta-form input[type=email],.cta-form input[type=text],.cta-form select{flex:1; min-width:240px; padding:15px 18px; font-size:16px; font-family:inherit; border:1.5px solid #4a5478; border-radius:14px; outline:none; background:#fff; color:var(--ink);}
+  .cta-form input:focus,.cta-form select:focus{border-color:var(--gold);}
+  .free-story-form{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:560px;}
+  .free-story-form input[type=email]{grid-column:1 / -1;}
+  .free-story-form button{grid-column:1 / -1;}
+  .free-story-form input,.free-story-form select{min-width:0 !important; width:100%;}
+  .price .free-story-form{margin:0 auto; text-align:left;}
+  .free-story-result{display:none; margin-top:22px; text-align:left;}
+  .free-story-result.show{display:block;}
+  .hero .free-story-result .story-card{padding:30px 32px;}
+  .free-story-result .story-card{max-width:560px; margin:0;}
+  .price .free-story-result .story-card{margin:0 auto;}
   .cta-form button{background:var(--gold); color:#232946; border:none; padding:15px 28px; font-size:16px; font-weight:800; border-radius:14px; cursor:pointer;}
   .cta-form button:hover{background:#f2b45c;}
   .waitlist-notice{max-width:500px; margin:10px 0 0; font-size:13px; line-height:1.5; color:#cfd2e6;}
@@ -129,6 +139,7 @@
     .hero-art{order:0;}
     .nav{padding-inline:24px;}
     .cta-form input[type=email]{min-width:min(240px,100%);}
+    .free-story-form{grid-template-columns:1fr;}
     .steps,.feats,.safety-grid{grid-template-columns:1fr;}
     .story-card{padding:30px 24px;}
     section{padding:56px 0;}
@@ -148,7 +159,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="#join">Join the waitlist</a>
+      <a class="nav-cta" href="#join">Get a free story</a>
     </div>
   </div>
 </header>
@@ -156,21 +167,33 @@
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="badge">Now taking founding families</div>
+      <div class="badge">Free personalized story tonight</div>
       <h1>Every night, your child is the <em>hero</em> of the story.</h1>
       <p class="sub">TaleTailor writes a brand-new bedtime story each evening — starring your child, their favorite animal, and the world they love. Read it together, or press play and listen.</p>
       <p class="lang-note">Launching in English — more languages (including Arabic) coming soon.</p>
-      <form id="join" class="cta-form" aria-describedby="waitlist-notice-hero" action="https://api.web3forms.com/submit" method="POST">
+      <form id="join" class="cta-form free-story-form" aria-describedby="waitlist-notice-hero" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
-        <input type="hidden" name="subject" value="New TaleTailor waitlist signup">
-        <input type="hidden" name="from_name" value="TaleTailor Waitlist">
-        <input type="hidden" name="redirect" value="https://kareemabdelaziz92.github.io/taletailor/thanks.html">
+        <input type="hidden" name="subject" value="New TaleTailor free story signup">
+        <input type="hidden" name="from_name" value="TaleTailor Free Story">
         <input type="hidden" name="source" value="instagram" disabled>
         <input type="checkbox" name="botcheck" style="display:none">
+        <input type="text" name="child_name" placeholder="Child's first name" aria-label="Child's first name" autocomplete="off" maxlength="30" required>
+        <select name="favorite_animal" aria-label="Favorite animal" required>
+          <option value="" disabled selected>Favorite animal</option>
+          <option value="fox">Fox</option>
+          <option value="dinosaur">Dinosaur</option>
+          <option value="dragon">Dragon</option>
+          <option value="unicorn">Unicorn</option>
+          <option value="mermaid">Mermaid</option>
+          <option value="robot">Robot</option>
+          <option value="owl">Owl</option>
+          <option value="bear">Bear</option>
+        </select>
         <input type="email" name="email" placeholder="Parent or guardian email" aria-label="Parent or guardian email" autocomplete="email" required>
-        <button type="submit">Join the waitlist</button>
+        <button type="submit">Get tonight's free story</button>
       </form>
-      <p class="waitlist-notice" id="waitlist-notice-hero">For parents and guardians: use your own email, not your child's details. Web3Forms sends your email to TaleTailor so we can contact you about early access. If you use our tagged Instagram or Threads link and join, your signup includes a source label so we can count signups from that link.</p>
+      <div class="free-story-result" aria-live="polite"></div>
+      <p class="waitlist-notice" id="waitlist-notice-hero">Free tonight, no card needed. We only email you about your story and early access.</p>
       <a class="sample-link" href="fox-bedtime-story.html" data-keep-source>Read a free 3-minute fox story <span aria-hidden="true">›</span></a>
       <p class="micro">Starting at $5/month · Founding members lock $5 for life · No ads, ever</p>
     </div>
@@ -251,26 +274,38 @@
     <div class="price">
       <div class="amount">$5<small> /month</small></div>
       <div class="founding">Founding members lock $5/month for life</div>
-      <p>Regular price after launch: $9/month. Cancel anytime with one click — no questions, no dark patterns. Join the waitlist and we'll email you the moment early access opens.</p>
-      <form class="cta-form" aria-describedby="waitlist-notice-pricing" action="https://api.web3forms.com/submit" method="POST" style="margin:0 auto;">
+      <p>Regular price after launch: $9/month. Cancel anytime with one click — no questions, no dark patterns. Get tonight's free story now — we'll email you the moment early access opens.</p>
+      <form class="cta-form free-story-form" aria-describedby="waitlist-notice-pricing" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
-        <input type="hidden" name="subject" value="New TaleTailor waitlist signup">
-        <input type="hidden" name="from_name" value="TaleTailor Waitlist">
-        <input type="hidden" name="redirect" value="https://kareemabdelaziz92.github.io/taletailor/thanks.html">
+        <input type="hidden" name="subject" value="New TaleTailor free story signup">
+        <input type="hidden" name="from_name" value="TaleTailor Free Story">
         <input type="hidden" name="source" value="instagram" disabled>
         <input type="checkbox" name="botcheck" style="display:none">
+        <input type="text" name="child_name" placeholder="Child's first name" aria-label="Child's first name" autocomplete="off" maxlength="30" required>
+        <select name="favorite_animal" aria-label="Favorite animal" required>
+          <option value="" disabled selected>Favorite animal</option>
+          <option value="fox">Fox</option>
+          <option value="dinosaur">Dinosaur</option>
+          <option value="dragon">Dragon</option>
+          <option value="unicorn">Unicorn</option>
+          <option value="mermaid">Mermaid</option>
+          <option value="robot">Robot</option>
+          <option value="owl">Owl</option>
+          <option value="bear">Bear</option>
+        </select>
         <input type="email" name="email" placeholder="Parent or guardian email" aria-label="Parent or guardian email" autocomplete="email" required>
-        <button type="submit">Join the waitlist</button>
+        <button type="submit">Get tonight's free story</button>
       </form>
-      <p class="waitlist-notice" id="waitlist-notice-pricing">For parents and guardians: use your own email, not your child's details. Web3Forms sends your email to TaleTailor so we can contact you about early access. If you use our tagged Instagram or Threads link and join, your signup includes a source label so we can count signups from that link.</p>
+      <div class="free-story-result" aria-live="polite"></div>
+      <p class="waitlist-notice" id="waitlist-notice-pricing">Free tonight, no card needed. We only email you about your story and early access.</p>
     </div>
   </div>
 </section>
 
 <section class="safety" aria-labelledby="privacy-heading">
   <div class="wrap">
-    <h2 id="privacy-heading">Waitlist privacy</h2>
-    <p class="lead" style="margin-bottom:0;">For parents and guardians: use your own email, not your child's details. Web3Forms sends your email to TaleTailor so we can contact you about early access. If you use our tagged Instagram or Threads link and join, your signup includes a source label so we can count signups from that link. You can read the sample without signing up.</p>
+    <h2 id="privacy-heading">Your privacy</h2>
+    <p class="lead" style="margin-bottom:0;">We only ask for a first name, a favorite animal, and your email — nothing more. We email you about your story and early access, never ads, and you can read the samples without signing up.</p>
   </div>
 </section>
 
@@ -288,7 +323,7 @@
       </div>
       <div>
         <h3>Can I read a sample before subscribing?</h3>
-        <p>Yes — the story on this page is a real sample. Waitlist members also get one free personalized story when early access opens, before paying anything.</p>
+        <p>Yes — the story on this page is a real sample. You also get one free personalized story right away, before paying anything.</p>
       </div>
       <div>
         <h3>Is the content safe for my child?</h3>
@@ -300,7 +335,7 @@
       </div>
       <div>
         <h3>When does it launch?</h3>
-        <p>The private beta opens to the waitlist first, in order. Join now to lock founding-member pricing and get a free personalized story at launch.</p>
+        <p>The private beta opens to early families first, in order. Get your free story tonight to lock founding-member pricing.</p>
       </div>
     </div>
   </div>
@@ -313,5 +348,72 @@
   </div>
 </footer>
 
+
+<script>
+// FREE-STORY-START
+const TT_ANIMALS = {
+  fox:      {name:"Milo",   label:"little red fox",        home:"the moonlit garden",        sound:"a small sneeze — achoo!",            lost:"the moon's silver key",        lostWhy:"without it, the stars can't come out to play",        clue:"something twinkled under a stone shaped like a heart",       gift:"one by one, the stars popped out like fireflies"},
+  dinosaur: {name:"Bramble",label:"very small dinosaur",   home:"the fern hollow",           sound:"a tiny, wobbly stomp",               lost:"his glow-in-the-dark pebble",  lostWhy:"it is the night-light for his whole nest",            clue:"a soft green glow peeked out from under the big leaves",     gift:"the pebble glowed warm and steady, like a tiny moon"},
+  dragon:   {name:"Ember",  label:"small friendly dragon", home:"the hill under the stars",  sound:"a puff of sleepy sparkles",          lost:"her bag of sleepy stars",      lostWhy:"she sprinkles them over the hill so everyone dreams well", clue:"a trail of sparkles led behind the roundest rock",          gift:"Ember breathed out slowly, and sleepy stars drifted over the hill"},
+  unicorn:  {name:"Luna",   label:"gentle unicorn",        home:"the meadow of soft grass",  sound:"a soft clip-clop in the grass",      lost:"her ribbon of moonbeams",      lostWhy:"it ties the evening clouds into their cozy places",       clue:"a silver ribbon shimmered beside the sleepy stream",         gift:"the clouds settled into place, soft as pillows"},
+  mermaid:  {name:"Coral",  label:"kind little mermaid",   home:"the quiet lagoon",          sound:"a gentle splash, like a lullaby",    lost:"her singing shell",            lostWhy:"its song tells the little fish it is time to sleep",      clue:"a faint, sweet hum came from inside the sandcastle",         gift:"the shell sang its lullaby, and the little fish yawned"},
+  robot:    {name:"Bolt",   label:"friendly little robot", home:"the workshop by the window",sound:"a soft beep-beep, very polite",      lost:"his dream button",             lostWhy:"it plays a calm story inside his head at bedtime",        clue:"a tiny blue light blinked from under the toolbox",           gift:"Bolt pressed the button, and a calm story began to play"},
+  owl:      {name:"Professor Hoot", label:"wise little owl", home:"the old oak tree",         sound:"a quiet hoo-hoo from above",         lost:"her reading glasses",          lostWhy:"she reads the moon a story every single night",           clue:"two round lenses sparkled on the lowest branch",             gift:"the owl opened her book and read the moon its favorite page"},
+  bear:     {name:"Honey",  label:"sleepy little bear",    home:"the cozy cave",             sound:"a great big, sleepy yawn",           lost:"his favorite bedtime blanket",  lostWhy:"he simply cannot fall asleep without it",                 clue:"a corner of soft blue blanket peeked out from the leaves",   gift:"Honey wrapped the blanket round his shoulders and sighed happily"}
+};
+function ttStory(child, animalKey){
+  const a = TT_ANIMALS[animalKey] || TT_ANIMALS.fox;
+  const title = child + " and " + a.name + " of " + a.home.replace(/^the /,"").replace(/\b\w/g, c => c.toUpperCase());
+  const paragraphs = [
+    "One evening, just as the sky turned the color of warm honey, " + child + " tiptoed outside in pajamas and slippers. The moon was already awake — round, silver, and smiling — and the whole world was getting quiet and sleepy.",
+    "Then " + child + " heard " + a.sound + ". Behind the nearest bush sat a " + a.label + " with a very worried face. \u201CHello,\u201D said " + child + " softly, because brave explorers always speak softly to new friends. \u201CI'm " + child + ". Are you lost?\u201D",
+    "\u201CI'm " + a.name + ",\u201D said the " + a.label + ", \u201Cand I've lost " + a.lost + ". I need it tonight, because " + a.lostWhy + ". I've looked everywhere in " + a.home + ", but I can't find it anywhere.\u201D " + child + " thought for a moment.",
+    "\u201CDon't worry,\u201D said " + child + ". \u201CWe'll look together. Two pairs of eyes are better than one, and I have very good looking eyes.\u201D So off they went, searching high and low — behind round stones, under sleepy flowers, around every corner. " + a.name + " called out hopefully, and " + child + " answered, \u201CNot here — keep going!\u201D",
+    "At last, just when the first stars were blinking awake, " + child + " stopped. \u201CLook,\u201D whispered " + child + ". There, where nobody had thought to look, " + a.clue + ". It was " + a.lost + " — safe and sound all along! " + a.name + " did a little happy dance, and " + child + " danced too.",
+    "\u201CYou found it,\u201D said " + a.name + ". \u201CYou saved bedtime.\u201D And right away, " + a.gift + ". The evening felt calm and cozy again. " + child + " yawned a great big yawn.",
+    "Back inside, tucked under the blanket, " + child + " smiled a sleepy smile. Outside the window, the moon winked, and somewhere in " + a.home + ", " + a.name + " the " + a.label + " curled up and dreamed of tomorrow's adventure. Goodnight, brave " + child + ". Goodnight, " + a.name + ". Goodnight, moon."
+  ];
+  return {title: title, paragraphs: paragraphs};
+}
+// FREE-STORY-END
+(function(){
+  function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+  document.querySelectorAll("form.free-story-form").forEach(function(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var child = (form.child_name.value || "").trim().replace(/\s+/g," ");
+      var animal = form.favorite_animal.value;
+      var email = (form.email.value || "").trim();
+      if(!child || !animal || !email) return;
+      child = child.charAt(0).toUpperCase() + child.slice(1);
+      // Background signup — story shows regardless of the result.
+      try{
+        var data = new FormData();
+        data.append("access_key","461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0");
+        data.append("subject","New TaleTailor free story signup");
+        data.append("from_name","TaleTailor Free Story");
+        data.append("child_name",child);
+        data.append("favorite_animal",animal);
+        data.append("email",email);
+        var src = form.querySelector('input[name="source"]');
+        if(src && !src.disabled) data.append("source", src.value);
+        fetch("https://api.web3forms.com/submit",{method:"POST",body:data}).catch(function(){});
+      }catch(e){}
+      var story = ttStory(child, animal);
+      var a = TT_ANIMALS[animal] || TT_ANIMALS.fox;
+      var box = form.parentElement.querySelector(".free-story-result");
+      box.innerHTML = '<div class="story-card"><div class="story-chips">'
+        + '<span class="chip">Hero: <b>'+esc(child)+'</b></span>'
+        + '<span class="chip">Friend: <b>'+esc(a.name)+' the '+esc(animal)+'</b></span></div>'
+        + '<h3>'+esc(story.title)+'</h3>'
+        + '<p class="story-meta">Tonight\'s free story · about 3 minutes to read aloud</p>'
+        + story.paragraphs.map(function(t){return "<p>"+esc(t)+"</p>";}).join("")
+        + '</div>';
+      box.classList.add("show");
+      box.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+})();
+</script>
 </body>
 </html>
